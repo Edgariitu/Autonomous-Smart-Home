@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=.15, nodesep=.25, ranksep=.42, fontname="Times New Roman"];
+  node [shape=box, style="rounded,filled", fillcolor="#EEE2F4", color="#71328E", fontname="Times New Roman", fontsize=15, margin=".12,.09"];
+  edge [fontname="Times New Roman",fontsize=12,color="#70547F"];
+  browser [label="Browser UI\nMode selection, simulator, device state"];
+  http [label="Flask HTTP boundary\nJSON and validation"];
+  facade [label="SmartHome Facade\nSafety arbitration and coordination"];
+  bus [label="EventBus\nObserver"];
+  policy [label="Policy\nStrategy"];
+  log [label="AuditLog\n50 events"];
+  cmd [label="PowerCommand\nCommand"];
+  dev [label="Switchable devices\nLampAdapter / VirtualSwitch"];
+  factory [label="DeviceCreator\nFactory Method"];
+  browser -> http [label="GET / POST",dir=both];
+  http -> facade [label="domain actions",dir=both];
+  facade -> bus [label="publish"];
+  bus -> log [label="notify"];
+  bus -> facade [label="notify",constraint=false];
+  facade -> policy [label="decide"];
+  facade -> cmd [label="execute"];
+  cmd -> dev [label="set_power"];
+  factory -> dev [label="create"];
+  {rank=same; bus; policy; cmd}
+  {rank=same; log; dev; factory}
+}

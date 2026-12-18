@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Haven | Smart Home</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="header-inner">
+            <a class="brand" href="#overview">
+                <span class="house" aria-hidden="true">⌂</span>
+                <span><strong>haven<span class="brand-dot">.</span></strong><small>Smart home controller</small></span>
+            </a>
+            <nav aria-label="Dashboard navigation">
+                <a href="#overview">Overview</a>
+                <a href="#simulator">Simulator</a>
+                <a href="#activity">Activity</a>
+            </nav>
+            <span class="connection"><i></i> Local simulation</span>
+        </div>
+    </header>
+
+    <main id="overview">
+        <div class="overview">
+            <div><h1>Home overview</h1><p id="mode-description">Comfort and everyday automation</p></div>
+            <div class="modes" aria-label="Home mode">
+                <button data-mode="Home" aria-label="Home">⌂ &nbsp;Home</button>
+                <button data-mode="Away" aria-label="Away">↗︎ &nbsp;Away</button>
+                <button data-mode="Night" aria-label="Night">☾ &nbsp;Night</button>
+            </div>
+        </div>
+        <div id="alert" role="status"></div>
+
+        <section class="readings" aria-label="Current sensor readings">
+            <div><span>Temperature</span><strong><span id="temp">—</span><small> °C</small></strong><div class="meter"><i id="temp-meter"></i></div></div>
+            <div><span>Ambient light</span><strong><span id="lux">—</span><small> lx</small></strong><div class="meter"><i id="lux-meter"></i></div></div>
+            <div><span>Motion</span><strong id="motion">—</strong><small class="sensor-note" id="motion-note">Presence sensor</small></div>
+            <div><span>Water leak</span><strong id="leak">—</strong><small class="sensor-note" id="leak-note">Leak detector</small></div>
+        </section>
+
+        <div class="workspace">
+            <section class="panel home-panel">
+                <div class="panel-heading"><div><h2>Live home view</h2><p class="description">Virtual device states</p></div><span class="live-label"><i></i> Live</span></div>
+                <div id="home-scene" class="home-scene" aria-label="Animated virtual home">
+                    <div class="plan">
+                        <div class="room living">
+                            <span class="room-label">Living room</span>
+                            <div class="window"></div>
+                            <div class="lamp"><div class="lamp-shade"></div><div class="lamp-glow"></div></div>
+                            <div class="sofa"><i></i><i></i></div>
+                            <div class="rug"></div><div class="coffee-table"></div>
+                            <div class="plant"><i></i><i></i><i></i></div>
+                            <div class="scene-device-label light-label"><span class="indicator"></span> <span id="scene-light">Lighting off</span></div>
+                        </div>
+                        <div class="room climate">
+                            <span class="room-label">Ventilation</span>
+                            <div class="fan-unit"><div class="fan-blades"><i></i><i></i><i></i></div><div class="fan-center"></div></div>
+                            <div class="airflow"><i></i><i></i><i></i></div>
+                            <div class="scene-device-label"><span class="indicator"></span> <span id="scene-fan">Fan off</span></div>
+                        </div>
+                        <div class="room utility">
+                            <span class="room-label">Utility</span>
+                            <div class="pipe"><div class="valve-wheel">✚</div></div>
+                            <div class="puddle"></div>
+                            <div class="scene-device-label"><span class="indicator"></span> <span id="scene-valve">Valve open</span></div>
+                        </div>
+                        <div class="room entry">
+                            <span class="room-label">Entrance</span>
+                            <div class="door"></div><div class="person"></div><div class="siren"><i></i></div>
+                            <div class="scene-device-label"><span class="indicator"></span> <span id="scene-alarm">Alarm off</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scene-caption"><span id="active-count">—</span><span id="scene-mode">Home mode</span></div>
+            </section>
+            <section class="panel controls-panel">
+                <div class="panel-heading"><div><h2>Device control</h2><p class="description">Manual override</p></div></div>
+                <div class="device-list">
+                    <article class="device" data-device="light">
+                        <span class="device-icon">☀︎</span><div class="device-info"><h3>Lighting</h3><span>Living room</span></div>
+                        <strong class="device-status">—</strong><button class="power" disabled>Turn on</button>
+                    </article>
+                    <article class="device" data-device="fan">
+                        <span class="device-icon">✳︎</span><div class="device-info"><h3>Ventilation</h3><span>Temperature control</span></div>
+                        <strong class="device-status">—</strong><button class="power" disabled>Turn on</button>
+                    </article>
+                    <article class="device" data-device="alarm">
+                        <span class="device-icon">♢</span><div class="device-info"><h3>Alarm</h3><span>Intrusion &amp; leak</span></div>
+                        <strong class="device-status">—</strong><button class="power" disabled>Turn on</button>
+                    </article>
+                    <article class="device" data-device="valve">
+                        <span class="device-icon">≈</span><div class="device-info"><h3>Water valve</h3><span>Leak protection</span></div>
+                        <strong class="device-status">—</strong><small class="automatic">Automatic</small>
+                    </article>
+                </div>
+                <p class="hint">Manual settings last until the next sensor event or mode change. The valve is automatic only.</p>
+            </section>
+        </div>
+
+        <div class="lower-workspace" id="simulator">
+            <section class="panel">
+                <div class="panel-heading"><div><h2>Sensor simulator</h2><p class="description">Change readings and send an event to the controller.</p></div></div>
+                <form id="sensors">
+                    <label for="temperature">Temperature <output id="tval">22 °C</output></label>
+                    <input id="temperature" type="range" min="-20" max="60" step="0.1" value="22">
+                    <label for="lightlevel">Ambient light <output id="lval">250 lux</output></label>
+                    <input id="lightlevel" type="range" min="0" max="2000" value="250">
+                    <div class="checks">
+                        <label><input type="checkbox" id="movement"> Motion detected</label>
+                        <label><input type="checkbox" id="water"> Water leak</label>
+                    </div>
+                    <button type="submit" class="primary">Send sensor event <span>→</span></button>
+                </form>
+            </section>
+            <section class="panel scenarios-panel">
+                <div class="panel-heading"><div><h2>Scenarios</h2><p class="description">Test predefined sensor inputs.</p></div></div>
+                <div class="scenario-buttons">
+                    <button data-case="dark" aria-label="Dark room"><span>☾</span><div>Dark room<small>20 lx · motion</small></div></button>
+                    <button data-case="hot" aria-label="Hot room"><span>☀︎</span><div>Hot room<small>31 °C</small></div></button>
+                    <button data-case="leak" aria-label="Leak"><span>≈</span><div>Water leak<small>Safety override</small></div></button>
+                    <button data-case="normal" aria-label="Normal"><span>✓</span><div>Normal<small>Reset readings</small></div></button>
+                </div>
+                <div class="demo-control">
+                    <div><strong>Automatic demo</strong><small id="demo-status">Play the test sequence</small></div>
+                    <button id="demo-button">▶︎ Start</button>
+                </div>
+                <div class="demo-track"><i id="demo-progress"></i></div>
+            </section>
+        </div>
+
+        <section class="panel log" id="activity">
+            <div class="panel-heading"><div><h2>Activity log</h2><p class="description">Last 50 events · UTC</p></div>
+                <select id="log-filter" aria-label="Filter log">
+                    <option value="all">All events</option>
+                    <option value="devices">Device changes</option>
+                    <option value="sensors">Sensor updates</option>
+                    <option value="modes">Mode changes</option>
+                </select>
+            </div>
+            <div id="events" aria-live="polite"></div>
+        </section>
+        <footer>Haven · Academic smart home simulation · No physical devices connected</footer>
+    </main>
+    <script src="/static/app.js"></script>
+</body>
+</html>

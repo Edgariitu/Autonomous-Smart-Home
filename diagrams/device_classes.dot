@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.10,nodesep=.35,ranksep=.35];node [shape=box,fontname="Times New Roman",fontsize=15,color="#492059",style=filled,fillcolor="#F7F1FA"];edge [fontname="Times New Roman",fontsize=12,color="#70547F"];
+ creator [label="«abstract» DeviceCreator\ncreate() : Switchable"]; lampC [label="LampCreator\ncreate()"]; switchC [label="SwitchCreator\ncreate()"];
+ switchable [label="«abstract» Switchable\nis_on : bool\lset_power(bool)\l"]; adapter [label="LampAdapter\n_lamp : LegacyLamp\lset_power(bool)\l"]; virt [label="VirtualSwitch\n_on : bool\lset_power(bool)\l"]; legacy [label="LegacyLamp\nlevel : int\lset_level(int)\l"];
+ {rank=same;creator;switchable}
+ {rank=same;lampC;switchC;adapter;virt}
+ lampC -> creator [arrowhead=empty];switchC -> creator [arrowhead=empty];
+ adapter -> switchable [arrowhead=empty];virt -> switchable [arrowhead=empty];
+ lampC -> adapter [style=dashed,label="creates",constraint=false];switchC -> virt [style=dashed,label="creates",constraint=false];
+ adapter -> legacy [label="wraps"];
+}

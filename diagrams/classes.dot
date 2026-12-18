@@ -1,0 +1,23 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad=.12, nodesep=.3, ranksep=.38]; node [shape=record, fontname="Times New Roman",fontsize=13,color="#492059",style=filled,fillcolor="#F7F1FA"]; edge [fontname="Times New Roman",fontsize=11,color="#70547F"];
+ facade [label="{SmartHome|_devices : map\l_policy : Policy\l_bus : EventBus\l|update_sensors()\lset_mode()\lmanual()\lsnapshot()\l}"];
+ creator [label="{«abstract» DeviceCreator|create() : Switchable\l}"];
+ lampC [label="{LampCreator|create()\l}"]; switchC [label="{SwitchCreator|create()\l}"];
+ switchable [label="{«abstract» Switchable|is_on : bool\lset_power(bool)\l}"];
+ adapter [label="{LampAdapter|_lamp : LegacyLamp\l|set_power(bool)\l}"]; virt [label="{VirtualSwitch|_on : bool\l|set_power(bool)\l}"]; legacy [label="{LegacyLamp|level : int\l|set_level(int)\l}"];
+ policy [label="{«abstract» Policy|decide(Reading)\l}"];
+ home [label="HomePolicy"]; away [label="AwayPolicy"]; night [label="NightPolicy"];
+ bus [label="{EventBus|subscribe()\lpublish()\l}"]; log [label="{AuditLog|reading()\ladd()\l}"]; cmd [label="{PowerCommand|receiver : Switchable\l|execute()\l}"];
+ facade -> creator [label="uses"];
+ facade -> switchable [label="owns"];
+ facade -> policy [label="selects"];
+ facade -> bus [label="owns"];
+ facade -> cmd [label="creates"];
+ bus -> log [label="notifies"];
+ lampC -> creator [arrowhead=empty]; switchC -> creator [arrowhead=empty];
+ lampC -> adapter [style=dashed,label="creates"]; switchC -> virt [style=dashed,label="creates"];
+ adapter -> switchable [arrowhead=empty]; virt -> switchable [arrowhead=empty];
+ adapter -> legacy [label="wraps"];
+ cmd -> switchable [label="receiver"];
+ home -> policy [arrowhead=empty]; away -> policy [arrowhead=empty]; night -> policy [arrowhead=empty];
+}

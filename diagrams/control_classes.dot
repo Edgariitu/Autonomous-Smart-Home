@@ -1,0 +1,9 @@
+digraph G {
+ graph[rankdir=TB,bgcolor="white",pad=.10,nodesep=.25,ranksep=.35];node[shape=record,fontname="Times New Roman",fontsize=15,color="#492059",style=filled,fillcolor="#F7F1FA"];edge[fontname="Times New Roman",fontsize=12,color="#70547F"];
+ facade[label="{SmartHome|update_sensors()\lset_mode()\lmanual()\lsnapshot()\l}"];
+ bus[label="{EventBus|subscribe()\lpublish()\l}"];log[label="{AuditLog|reading()\ladd()\l}"];policy[label="{«abstract» Policy|decide(Reading)}"];cmd[label="{PowerCommand|receiver : Switchable\lexecute()\l}"];
+ home[label="HomePolicy"];away[label="AwayPolicy"];night[label="NightPolicy"];receiver[label="Switchable"];
+ facade->bus[label="owns"];facade->policy[label="selects"];facade->cmd[label="creates"];bus->log[label="notifies"];cmd->receiver[label="receiver"];
+ home->policy[arrowhead=empty];away->policy[arrowhead=empty];night->policy[arrowhead=empty];
+ {rank=same;bus;policy;cmd}
+}

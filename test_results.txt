@@ -1,0 +1,26 @@
+test_index (test_api.ApiTests.test_index) ... ok
+test_invalid_json (test_api.ApiTests.test_invalid_json) ... ok
+test_manual_safety (test_api.ApiTests.test_manual_safety) ... ok
+test_state (test_api.ApiTests.test_state) ... ok
+test_valid_event (test_api.ApiTests.test_valid_event) ... ok
+test_adapter_and_command (test_home.HomeTests.test_adapter_and_command) ... ok
+test_audit_bound (test_home.HomeTests.test_audit_bound) ... ok
+test_away_motion (test_home.HomeTests.test_away_motion) ... ok
+test_block_alarm_silencing (test_home.HomeTests.test_block_alarm_silencing) ... ok
+test_block_away_alarm_silencing (test_home.HomeTests.test_block_away_alarm_silencing) ... ok
+test_factory_products (test_home.HomeTests.test_factory_products) ... ok
+test_home_bright_motion (test_home.HomeTests.test_home_bright_motion) ... ok
+test_home_dark_motion (test_home.HomeTests.test_home_dark_motion) ... ok
+test_home_temperature_boundary (test_home.HomeTests.test_home_temperature_boundary) ... ok
+test_invalid_input_atomic (test_home.HomeTests.test_invalid_input_atomic) ... ok
+test_leak_priority (test_home.HomeTests.test_leak_priority) ... ok
+test_manual_next_event (test_home.HomeTests.test_manual_next_event) ... ok
+test_night_threshold (test_home.HomeTests.test_night_threshold) ... ok
+test_observer (test_home.HomeTests.test_observer) ... ok
+test_recovery (test_home.HomeTests.test_recovery) ... ok
+test_refactoring_equivalence (test_home.HomeTests.test_refactoring_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.119s
+
+OK

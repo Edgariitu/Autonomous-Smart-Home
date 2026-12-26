@@ -29,6 +29,7 @@ function renderHome(data) {
     const scene = $("home-scene");
     const devices = data.devices;
     scene.classList.toggle("night", data.mode === "Night");
+    scene.classList.toggle("dark", data.sensors.lux < 50);
     scene.classList.toggle("light-on", devices.light);
     scene.classList.toggle("fan-on", devices.fan);
     scene.classList.toggle("alarm-on", devices.alarm);

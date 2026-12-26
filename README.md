@@ -60,14 +60,17 @@ python -m unittest discover -s tests -v
 The prototype stores data in memory and runs on loopback only. It has no authentication, real sensors, network device transport or hardware safety certification. Never expose it publicly or connect it to safety-critical equipment as-is.
 
 ## Browser evidence
-dashboard.png, leak_scenario.png and mobile.png are actual Chromium captures from the working Flask application. A browser smoke test verified the leak scenario, normal recovery, Away mode, motion alert, and the mobile layout at a width of 390 px.
+dashboard.png, night_lighting.png, leak_scenario.png and mobile.png are actual Chromium captures from the working Flask application. A browser smoke test verified the leak scenario, normal recovery, Away mode, motion alert, and the mobile layout at a width of 390 px.
 
 The purple dashboard uses plain HTML, CSS and JavaScript. In app.py each API
 endpoint has its own short function; all automation is in home.py.
 
 ## Animated dashboard
 - Live home view shows lighting, ventilation, alarm and valve states. The
-  visualisation follows the state returned by Flask.
+  visualisation follows the state returned by Flask. A furnished apartment image
+  and generated Haven brand mark are bundled as local assets; CSS animates warm
+  lighting, airflow, water ripples and the alarm. No external image service is
+  needed at runtime.
 - Automatic demo sends six normal API requests at 2.5-second intervals.
   It runs only while the page is open; Stop or a manual action ends the demo.
 - Activity log can be filtered by device changes, sensor updates or mode changes.
